@@ -1,0 +1,408 @@
+{
+  "AREAS": {
+    "cloud": "Cloud y redes",
+    "dev": "Desarrollo de software",
+    "data": "Datos e IA",
+    "biz": "Negocio y Customer Success",
+    "otra": "Vengo de otra área (no tecnológica)",
+    "estudiante": "Estudiante universitario"
+  },
+  "VOC": {
+    "cloud": [
+      [
+        "VPC",
+        "red virtual privada"
+      ],
+      [
+        "subnet",
+        "subred"
+      ],
+      [
+        "route table",
+        "tabla de rutas"
+      ],
+      [
+        "peering",
+        "conexión directa entre redes"
+      ],
+      [
+        "transit gateway",
+        "hub que conecta muchas redes"
+      ],
+      [
+        "PrivateLink",
+        "acceso privado a un servicio sin pasar por internet"
+      ],
+      [
+        "ingress / egress",
+        "tráfico de entrada / salida"
+      ],
+      [
+        "latency",
+        "latencia, demora"
+      ],
+      [
+        "throughput",
+        "rendimiento, volumen por segundo"
+      ],
+      [
+        "edge location",
+        "punto de presencia cercano al usuario"
+      ],
+      [
+        "origin",
+        "servidor de origen"
+      ],
+      [
+        "cache hit ratio",
+        "porcentaje de aciertos en caché"
+      ],
+      [
+        "failover",
+        "conmutación ante fallas"
+      ],
+      [
+        "bottleneck",
+        "cuello de botella"
+      ],
+      [
+        "trade-off",
+        "costo-beneficio, compromiso"
+      ],
+      [
+        "at scale",
+        "a gran escala"
+      ]
+    ],
+    "dev": [
+      [
+        "deploy",
+        "desplegar"
+      ],
+      [
+        "rollback",
+        "volver atrás una versión"
+      ],
+      [
+        "pipeline",
+        "flujo automatizado"
+      ],
+      [
+        "pull request",
+        "solicitud de cambios"
+      ],
+      [
+        "endpoint",
+        "punto de acceso de una API"
+      ],
+      [
+        "payload",
+        "contenido que se envía"
+      ],
+      [
+        "timeout",
+        "tiempo de espera agotado"
+      ],
+      [
+        "retry",
+        "reintento"
+      ],
+      [
+        "dependency",
+        "dependencia"
+      ],
+      [
+        "refactor",
+        "reorganizar el código"
+      ],
+      [
+        "serverless",
+        "sin servidores que administrar"
+      ],
+      [
+        "container",
+        "contenedor"
+      ],
+      [
+        "scale out",
+        "escalar agregando instancias"
+      ],
+      [
+        "logs",
+        "registros"
+      ],
+      [
+        "release",
+        "versión publicada"
+      ],
+      [
+        "under the hood",
+        "por debajo, internamente"
+      ]
+    ],
+    "data": [
+      [
+        "dataset",
+        "conjunto de datos"
+      ],
+      [
+        "ingest",
+        "ingerir, cargar datos"
+      ],
+      [
+        "query",
+        "consulta"
+      ],
+      [
+        "model",
+        "modelo"
+      ],
+      [
+        "fine-tune",
+        "ajustar un modelo"
+      ],
+      [
+        "inference",
+        "inferencia, usar el modelo"
+      ],
+      [
+        "prompt",
+        "instrucción al modelo"
+      ],
+      [
+        "embedding",
+        "representación numérica"
+      ],
+      [
+        "vector store",
+        "base de vectores"
+      ],
+      [
+        "accuracy",
+        "precisión"
+      ],
+      [
+        "hallucination",
+        "respuesta inventada"
+      ],
+      [
+        "agent",
+        "agente"
+      ],
+      [
+        "guardrails",
+        "límites de seguridad"
+      ],
+      [
+        "training",
+        "entrenamiento"
+      ],
+      [
+        "data lake",
+        "repositorio central de datos"
+      ],
+      [
+        "throughput",
+        "rendimiento"
+      ]
+    ],
+    "otra": [
+      [
+        "career change",
+        "cambio de carrera"
+      ],
+      [
+        "background",
+        "formación o experiencia previa"
+      ],
+      [
+        "transferable skills",
+        "habilidades transferibles"
+      ],
+      [
+        "beginner",
+        "principiante"
+      ],
+      [
+        "learning path",
+        "ruta de aprendizaje"
+      ],
+      [
+        "certification",
+        "certificación"
+      ],
+      [
+        "the cloud",
+        "la nube"
+      ],
+      [
+        "server",
+        "servidor"
+      ],
+      [
+        "data",
+        "datos"
+      ],
+      [
+        "security",
+        "seguridad"
+      ],
+      [
+        "tool",
+        "herramienta"
+      ],
+      [
+        "community",
+        "comunidad"
+      ],
+      [
+        "mentor",
+        "mentor"
+      ],
+      [
+        "entry-level",
+        "nivel inicial, sin experiencia"
+      ],
+      [
+        "hands-on",
+        "práctico"
+      ],
+      [
+        "networking",
+        "hacer contactos"
+      ]
+    ],
+    "estudiante": [
+      [
+        "major",
+        "carrera o especialidad"
+      ],
+      [
+        "degree",
+        "título universitario"
+      ],
+      [
+        "internship",
+        "práctica o pasantía"
+      ],
+      [
+        "thesis",
+        "tesis"
+      ],
+      [
+        "project",
+        "proyecto"
+      ],
+      [
+        "scholarship",
+        "beca"
+      ],
+      [
+        "resume",
+        "currículum"
+      ],
+      [
+        "skills",
+        "habilidades"
+      ],
+      [
+        "teamwork",
+        "trabajo en equipo"
+      ],
+      [
+        "deadline",
+        "fecha de entrega"
+      ],
+      [
+        "lab",
+        "laboratorio"
+      ],
+      [
+        "course",
+        "curso o ramo"
+      ],
+      [
+        "graduate",
+        "egresar, titularse"
+      ],
+      [
+        "job fair",
+        "feria laboral"
+      ],
+      [
+        "portfolio",
+        "portafolio"
+      ],
+      [
+        "hackathon",
+        "hackatón"
+      ]
+    ],
+    "biz": [
+      [
+        "churn",
+        "pérdida de clientes"
+      ],
+      [
+        "renewal",
+        "renovación"
+      ],
+      [
+        "onboarding",
+        "puesta en marcha del cliente"
+      ],
+      [
+        "adoption",
+        "adopción, uso real"
+      ],
+      [
+        "stakeholder",
+        "persona interesada o decisora"
+      ],
+      [
+        "pain point",
+        "dolor, problema del cliente"
+      ],
+      [
+        "use case",
+        "caso de uso"
+      ],
+      [
+        "ROI",
+        "retorno de la inversión"
+      ],
+      [
+        "upsell",
+        "venta adicional"
+      ],
+      [
+        "health score",
+        "indicador de salud"
+      ],
+      [
+        "roadmap",
+        "hoja de ruta"
+      ],
+      [
+        "feedback",
+        "retroalimentación"
+      ],
+      [
+        "retention",
+        "retención"
+      ],
+      [
+        "pricing",
+        "precios, forma de cobro"
+      ],
+      [
+        "go-live",
+        "salida a producción"
+      ],
+      [
+        "follow-up",
+        "seguimiento"
+      ]
+    ]
+  }
+}

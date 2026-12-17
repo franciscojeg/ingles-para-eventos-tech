@@ -1,0 +1,252 @@
+{
+  "BANK": [
+    [
+      "Para empezar una conversación",
+      [
+        [
+          "Hi! Is this your first re:Invent?",
+          "¡Hola! ¿Es tu primer re:Invent?"
+        ],
+        [
+          "Mind if I join you?",
+          "¿Te molesta si me siento contigo?"
+        ],
+        [
+          "Where are you flying in from?",
+          "¿Desde dónde vienes volando?"
+        ],
+        [
+          "I've seen your posts on LinkedIn. It's great to meet you in person!",
+          "He visto tus posts en LinkedIn. ¡Qué bueno conocerte en persona!"
+        ],
+        [
+          "How's the conference treating you?",
+          "¿Cómo te está yendo en la conferencia?"
+        ],
+        [
+          "Which session are you heading to?",
+          "¿A qué sesión vas?"
+        ]
+      ]
+    ],
+    [
+      "Para ganar tiempo y pensar",
+      [
+        [
+          "That's a good question. Let me think for a second.",
+          "Buena pregunta. Déjame pensarlo un segundo."
+        ],
+        [
+          "How can I put this...",
+          "Cómo te lo explico..."
+        ],
+        [
+          "Give me a moment to find the right word.",
+          "Dame un momento para encontrar la palabra."
+        ],
+        [
+          "Well, it depends.",
+          "Bueno, depende."
+        ],
+        [
+          "Let me think about how to explain this.",
+          "Déjame pensar cómo explicarlo."
+        ],
+        [
+          "Basically, ...",
+          "Básicamente, ..."
+        ]
+      ]
+    ],
+    [
+      "Cuando no entiendes",
+      [
+        [
+          "Sorry, could you say that again?",
+          "Perdón, ¿lo puedes repetir?"
+        ],
+        [
+          "Could you speak a little more slowly, please?",
+          "¿Podrías hablar un poco más lento, por favor?"
+        ],
+        [
+          "Sorry, I didn't catch that.",
+          "Perdón, no te entendí bien."
+        ],
+        [
+          "What do you mean by ___?",
+          "¿Qué quieres decir con ___?"
+        ],
+        [
+          "Could you give me an example?",
+          "¿Me das un ejemplo?"
+        ],
+        [
+          "Just to make sure I understood: you mean ___?",
+          "Para confirmar que entendí: ¿quieres decir ___?"
+        ]
+      ]
+    ],
+    [
+      "Cuando no sabes una palabra",
+      [
+        [
+          "I don't know the word in English, but it's like ___.",
+          "No sé la palabra en inglés, pero es como ___."
+        ],
+        [
+          "It's a kind of ___.",
+          "Es un tipo de ___."
+        ],
+        [
+          "It's what you use to ___.",
+          "Es lo que usas para ___."
+        ],
+        [
+          "How do you say ___ in English?",
+          "¿Cómo se dice ___ en inglés?"
+        ],
+        [
+          "English isn't my first language, so bear with me.",
+          "El inglés no es mi primer idioma, así que ten paciencia."
+        ],
+        [
+          "Let me show you on my phone.",
+          "Déjame mostrártelo en mi teléfono."
+        ]
+      ]
+    ],
+    [
+      "Para dar tu opinión",
+      [
+        [
+          "In my experience, ...",
+          "En mi experiencia, ..."
+        ],
+        [
+          "What I like about it is ___.",
+          "Lo que me gusta es ___."
+        ],
+        [
+          "The main benefit for us is ___.",
+          "El principal beneficio para nosotros es ___."
+        ],
+        [
+          "To be honest, I think ___.",
+          "Para ser honesto, creo que ___."
+        ],
+        [
+          "It works well, but ___.",
+          "Funciona bien, pero ___."
+        ],
+        [
+          "I'd love to see ___ in the future.",
+          "Me encantaría ver ___ en el futuro."
+        ]
+      ]
+    ],
+    [
+      "En una entrevista",
+      [
+        [
+          "I work as ___ at ___, a SaaS company in Latin America.",
+          "Trabajo como ___ en ___, una empresa SaaS en Latinoamérica."
+        ],
+        [
+          "My team is responsible for ___.",
+          "Mi equipo es responsable de ___."
+        ],
+        [
+          "We use ___ to ___.",
+          "Usamos ___ para ___."
+        ],
+        [
+          "The biggest challenge we faced was ___.",
+          "El mayor desafío que enfrentamos fue ___."
+        ],
+        [
+          "What excites me most about this launch is ___.",
+          "Lo que más me entusiasma de este lanzamiento es ___."
+        ],
+        [
+          "My advice for people starting out is ___.",
+          "Mi consejo para quienes están empezando es ___."
+        ]
+      ]
+    ],
+    [
+      "Por teléfono y en el drive-thru",
+      [
+        [
+          "Hi, I'm calling about ___.",
+          "Hola, llamo por ___."
+        ],
+        [
+          "Could you speak up a little? I can't hear you well.",
+          "¿Puede hablar un poco más fuerte? No le escucho bien."
+        ],
+        [
+          "Let me spell that: F as in Frank, R as in Robert...",
+          "Se lo deletreo: F de Frank, R de Robert..."
+        ],
+        [
+          "Could you repeat the total, please?",
+          "¿Me repite el total, por favor?"
+        ],
+        [
+          "I'd like a number ___ combo, medium, with a Coke.",
+          "Quiero el combo número ___, mediano, con una Coca-Cola."
+        ],
+        [
+          "Can I get that without ___?",
+          "¿Me lo puede dar sin ___?"
+        ],
+        [
+          "That's all, thank you.",
+          "Eso es todo, gracias."
+        ],
+        [
+          "Could you send me a confirmation by email?",
+          "¿Me puede enviar una confirmación por correo?"
+        ]
+      ]
+    ],
+    [
+      "Para cerrar y seguir en contacto",
+      [
+        [
+          "It was great talking to you.",
+          "Fue muy bueno conversar contigo."
+        ],
+        [
+          "Let's connect on LinkedIn.",
+          "Conectemos en LinkedIn."
+        ],
+        [
+          "I don't want to keep you. Enjoy the rest of the conference!",
+          "No te quito más tiempo. ¡Disfruta el resto de la conferencia!"
+        ],
+        [
+          "Can I send you a message after the event?",
+          "¿Te puedo escribir después del evento?"
+        ],
+        [
+          "Thanks for your time.",
+          "Gracias por tu tiempo."
+        ],
+        [
+          "Hope to see you at the next one!",
+          "¡Espero verte en el próximo!"
+        ]
+      ]
+    ]
+  ],
+  "TIPS": [
+    "Nadie espera inglés perfecto. En el re:Invent hay gente de todo el mundo y muchos hablan inglés como segundo idioma.",
+    "No traduzcas palabra por palabra: aprende frases completas y úsalas como bloques.",
+    "Si te quedas en blanco, usa una frase para ganar tiempo. Hacer una pausa de dos segundos es normal.",
+    "Pedir que repitan es de buena educación, no una señal de que no sabes.",
+    "Decir “English isn't my first language” baja la presión y la otra persona suele hablar más lento.",
+    "Practica en voz alta: pensar la frase en silencio no entrena la boca."
+  ]
+}

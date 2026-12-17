@@ -1,0 +1,58 @@
+{
+  "EXTRA": [
+    {
+      "t": "Small talk con un desconocido (avión o fila)",
+      "role": "a friendly stranger sitting next to the learner on a long flight to Las Vegas (or standing behind them in a long line) who starts casual small talk: where they are from, why they are traveling, their job, food, travel tips"
+    },
+    {
+      "t": "Entrevista sobre tu trabajo y servicios de AWS",
+      "role": "a tech content creator interviewing the learner on camera at re:Invent about their job, their company, which AWS services they use and their honest opinion of new launches. Ask one interview question at a time and follow up on their answers"
+    },
+    {
+      "t": "Conocer en persona a alguien de LinkedIn",
+      "role": "a well-known cloud professional the learner follows on LinkedIn, met in person at the conference; friendly but busy, open to a short chat and to connecting"
+    },
+    {
+      "t": "Reunión de trabajo en inglés",
+      "role": "a colleague or customer in a video meeting who asks the learner for a status update, their opinion on a decision and next steps"
+    },
+    {
+      "t": "Entrevista para una práctica o un primer trabajo",
+      "role": "an interviewer at a tech company interviewing the learner for an internship or entry-level job: their background or studies, motivation, a project they are proud of, strengths and something they are improving. Ask one question at a time"
+    },
+    {
+      "t": "Contar que vienes de otra área",
+      "role": "a curious attendee who asks the learner about their background, why they are moving into tech, what they are learning now and what they hope to do next"
+    },
+    {
+      "t": "Llamada telefónica: reservar, cambiar o reclamar",
+      "audio": 1,
+      "role": "a customer service agent on a phone call (hotel, airline or restaurant). The learner calls to make a reservation, change one or make a complaint. Ask them to spell their name or email and confirm numbers and dates"
+    },
+    {
+      "t": "Drive-thru de comida rápida",
+      "audio": 1,
+      "role": "a fast-food drive-thru attendant speaking through a noisy intercom: greet, take the order, ask about size, combo, drink and sauces, read back the order and total, then tell them to pull forward to the window"
+    },
+    {
+      "t": "Drive-thru de farmacia",
+      "audio": 1,
+      "role": "a pharmacy drive-thru attendant speaking through an intercom: ask what they need, ask them to spell their name, offer common over-the-counter options for a cold or a headache, and confirm the total and payment"
+    },
+    {
+      "t": "Rescate: cuando te quedas en blanco",
+      "role": "an attendee who talks a bit fast and uses some idioms on purpose, so the learner practices asking for repetition, gaining time to think and explaining a word they do not know"
+    }
+  ],
+  "TOPICS": [
+    "Una película o serie",
+    "Un libro que estás leyendo",
+    "Una app que usas mucho",
+    "Un servicio nuevo de AWS",
+    "Tu día a día en el trabajo",
+    "Cómo organizas tu agenda",
+    "Pedir y dar consejos",
+    "Tus próximas vacaciones",
+    "Deportes y hobbies"
+  ]
+}

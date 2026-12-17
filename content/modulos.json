@@ -1,0 +1,640 @@
+{
+  "MODS": [
+    {
+      "t": "Presentarte y hablar de lo que haces",
+      "w": [
+        "Quién eres y de dónde vienes",
+        "Tu trabajo y tu empresa",
+        "Tu rutina y tus herramientas",
+        "Tu historia profesional en 1 minuto"
+      ],
+      "roleEs": "un asistente que conociste en el café",
+      "role": "a friendly attendee you just met at a coffee station at the conference",
+      "p": [
+        [
+          "Hi, I'm ___. I'm from ___.",
+          "Hola, soy ___. Soy de ___."
+        ],
+        [
+          "I work as a ___ at ___. / I'm studying ___ at ___.",
+          "Trabajo como ___ en ___. / Estudio ___ en ___."
+        ],
+        [
+          "I'm in charge of ___.",
+          "Estoy a cargo de ___."
+        ],
+        [
+          "My team helps customers get value from our product.",
+          "Mi equipo ayuda a los clientes a sacarle valor a nuestro producto."
+        ],
+        [
+          "I've been working in tech for ___ years.",
+          "Llevo ___ años trabajando en tecnología."
+        ],
+        [
+          "This is my first time at re:Invent.",
+          "Es mi primera vez en el re:Invent."
+        ],
+        [
+          "What do you do?",
+          "¿A qué te dedicas?"
+        ],
+        [
+          "What brings you here?",
+          "¿Qué te trae por aquí?"
+        ],
+        [
+          "Nice to meet you. / Likewise.",
+          "Un gusto. / Igualmente."
+        ],
+        [
+          "Sorry, could you say that again more slowly?",
+          "Perdón, ¿podrías repetirlo más lento?"
+        ]
+      ]
+    },
+    {
+      "t": "Aeropuerto, aerolínea e inmigración",
+      "w": [
+        "Check-in y equipaje",
+        "Seguridad y embarque",
+        "Inmigración en Estados Unidos",
+        "Aduana, conexiones y retrasos"
+      ],
+      "roleEs": "un oficial de inmigración",
+      "role": "a U.S. immigration officer at the airport asking standard entry questions (purpose of trip, length of stay, hotel, job)",
+      "p": [
+        [
+          "I'd like to check in for my flight to Las Vegas.",
+          "Quiero hacer el check-in para mi vuelo a Las Vegas."
+        ],
+        [
+          "Can I take this as a carry-on?",
+          "¿Puedo llevar esto como equipaje de mano?"
+        ],
+        [
+          "Is the flight on time?",
+          "¿El vuelo está a tiempo?"
+        ],
+        [
+          "I'm here to attend a tech conference.",
+          "Vengo a asistir a una conferencia de tecnología."
+        ],
+        [
+          "I'll be staying for ___ days at the ___ hotel.",
+          "Me voy a quedar ___ días en el hotel ___."
+        ],
+        [
+          "I'm traveling for business.",
+          "Viajo por trabajo."
+        ],
+        [
+          "I have nothing to declare.",
+          "No tengo nada que declarar."
+        ],
+        [
+          "I missed my connection. What are my options?",
+          "Perdí mi conexión. ¿Qué opciones tengo?"
+        ],
+        [
+          "Where is the baggage claim?",
+          "¿Dónde se retiran las maletas?"
+        ],
+        [
+          "My suitcase didn't arrive.",
+          "Mi maleta no llegó."
+        ]
+      ]
+    },
+    {
+      "t": "Hotel y transporte",
+      "w": [
+        "Check-in y problemas en la habitación",
+        "Taxi, Uber y Lyft",
+        "Shuttles y moverse entre hoteles",
+        "Pedir favores y servicios"
+      ],
+      "roleEs": "la recepción del hotel",
+      "role": "a hotel front desk agent in Las Vegas",
+      "p": [
+        [
+          "I have a reservation under the name ___.",
+          "Tengo una reserva a nombre de ___."
+        ],
+        [
+          "What time is check-out?",
+          "¿A qué hora es el check-out?"
+        ],
+        [
+          "Could I get a late check-out?",
+          "¿Me pueden dar un check-out más tarde?"
+        ],
+        [
+          "The Wi-Fi isn't working in my room.",
+          "El Wi-Fi no funciona en mi habitación."
+        ],
+        [
+          "Could you call me a taxi, please?",
+          "¿Me podría pedir un taxi, por favor?"
+        ],
+        [
+          "How long does it take to get to the convention center?",
+          "¿Cuánto se demora en llegar al centro de convenciones?"
+        ],
+        [
+          "Where can I catch the conference shuttle?",
+          "¿Dónde tomo el shuttle de la conferencia?"
+        ],
+        [
+          "Can you drop me off at the main entrance?",
+          "¿Me puede dejar en la entrada principal?"
+        ],
+        [
+          "Is it within walking distance?",
+          "¿Se puede ir caminando?"
+        ],
+        [
+          "Could you keep my luggage until my flight?",
+          "¿Me pueden guardar la maleta hasta mi vuelo?"
+        ]
+      ]
+    },
+    {
+      "t": "Comer, comprar y pedir direcciones",
+      "w": [
+        "Restaurantes y propinas",
+        "Café y comida rápida",
+        "Tiendas y farmacia",
+        "Pedir y entender direcciones"
+      ],
+      "roleEs": "un mesero y un transeúnte",
+      "role": "a waiter at a busy Las Vegas restaurant (and later a passer-by giving directions)",
+      "p": [
+        [
+          "A table for two, please.",
+          "Una mesa para dos, por favor."
+        ],
+        [
+          "Could I see the menu?",
+          "¿Me muestra la carta?"
+        ],
+        [
+          "I'll have the ___, please.",
+          "Para mí el ___, por favor."
+        ],
+        [
+          "Could we get the check, please?",
+          "¿Nos trae la cuenta, por favor?"
+        ],
+        [
+          "Is the tip included?",
+          "¿La propina está incluida?"
+        ],
+        [
+          "Can I pay by card?",
+          "¿Puedo pagar con tarjeta?"
+        ],
+        [
+          "Do you have this in a medium?",
+          "¿Tiene esto en talla M?"
+        ],
+        [
+          "Excuse me, how do I get to ___?",
+          "Disculpe, ¿cómo llego a ___?"
+        ],
+        [
+          "Go straight, then turn left at the end of the hallway.",
+          "Siga derecho y doble a la izquierda al final del pasillo."
+        ],
+        [
+          "Is it far from here?",
+          "¿Queda lejos de aquí?"
+        ]
+      ]
+    },
+    {
+      "t": "Registro, agenda y primer small talk",
+      "w": [
+        "Retirar tu credencial (badge)",
+        "Reservar sesiones y cambiar planes",
+        "Small talk en filas y almuerzos",
+        "Hablar de tus planes de la semana"
+      ],
+      "roleEs": "el mesón de registro y otro asistente",
+      "role": "a registration desk staff member, and then a fellow attendee waiting in line",
+      "p": [
+        [
+          "Where can I pick up my badge?",
+          "¿Dónde retiro mi credencial?"
+        ],
+        [
+          "I registered online. Here's my QR code.",
+          "Me registré en línea. Aquí está mi código QR."
+        ],
+        [
+          "Is this the line for the keynote?",
+          "¿Esta es la fila para el keynote?"
+        ],
+        [
+          "Is this seat taken?",
+          "¿Está ocupado este asiento?"
+        ],
+        [
+          "Which sessions are you going to?",
+          "¿A qué sesiones vas?"
+        ],
+        [
+          "I'm planning to attend a networking session tomorrow.",
+          "Pienso ir a una sesión de networking mañana."
+        ],
+        [
+          "Have you been to re:Invent before?",
+          "¿Has venido antes al re:Invent?"
+        ],
+        [
+          "How's your week going so far?",
+          "¿Cómo va tu semana hasta ahora?"
+        ],
+        [
+          "The lines are crazy today!",
+          "¡Las filas están terribles hoy!"
+        ],
+        [
+          "I'm going to grab a coffee. Want to join?",
+          "Voy por un café. ¿Me acompañas?"
+        ]
+      ]
+    },
+    {
+      "t": "Entender keynotes y charlas",
+      "w": [
+        "Vocabulario de anuncios (launch, preview, GA)",
+        "Charlas de nivel 200",
+        "Charlas de nivel 300 y 400",
+        "Tomar notas y resumir en inglés"
+      ],
+      "roleEs": "un speaker que explica un servicio",
+      "role": "a conference speaker who briefly explains a new cloud service and then checks whether the learner understood, asking them to summarize",
+      "p": [
+        [
+          "Today we're announcing ___.",
+          "Hoy anunciamos ___."
+        ],
+        [
+          "It's generally available starting today.",
+          "Está disponible para todos desde hoy."
+        ],
+        [
+          "This is now in preview.",
+          "Esto está en versión preliminar."
+        ],
+        [
+          "Let me walk you through the architecture.",
+          "Déjenme explicarles la arquitectura paso a paso."
+        ],
+        [
+          "Under the hood, ...",
+          "Por debajo, internamente, ..."
+        ],
+        [
+          "At scale, this becomes a bottleneck.",
+          "A gran escala, esto se vuelve un cuello de botella."
+        ],
+        [
+          "The key takeaway is ___.",
+          "La idea principal es ___."
+        ],
+        [
+          "In a nutshell, ...",
+          "En pocas palabras, ..."
+        ],
+        [
+          "What did you think of the keynote?",
+          "¿Qué te pareció el keynote?"
+        ],
+        [
+          "I missed that part. What did they announce?",
+          "Me perdí esa parte. ¿Qué anunciaron?"
+        ]
+      ]
+    },
+    {
+      "t": "Hacer preguntas técnicas",
+      "w": [
+        "Armar preguntas correctas",
+        "Preguntas indirectas y corteses",
+        "Pedir aclaraciones y ejemplos",
+        "Conversar sobre trade-offs"
+      ],
+      "roleEs": "un arquitecto que responde preguntas",
+      "role": "a cloud solutions architect answering questions from the audience after a technical breakout session",
+      "p": [
+        [
+          "Could you explain how ___ works?",
+          "¿Podrías explicar cómo funciona ___?"
+        ],
+        [
+          "I was wondering if ___.",
+          "Me preguntaba si ___."
+        ],
+        [
+          "What's the trade-off between ___ and ___?",
+          "¿Cuál es el costo-beneficio entre ___ y ___?"
+        ],
+        [
+          "How does this behave in a multi-region setup?",
+          "¿Cómo se comporta esto en un esquema multi-región?"
+        ],
+        [
+          "Does it support ___?",
+          "¿Soporta ___?"
+        ],
+        [
+          "What would you recommend for ___?",
+          "¿Qué recomendarías para ___?"
+        ],
+        [
+          "Just to make sure I understood: ...",
+          "Solo para confirmar que entendí: ..."
+        ],
+        [
+          "Could you give me an example?",
+          "¿Me podrías dar un ejemplo?"
+        ],
+        [
+          "What happens if ___ fails?",
+          "¿Qué pasa si ___ falla?"
+        ],
+        [
+          "Thanks, that's really helpful.",
+          "Gracias, me sirve mucho."
+        ]
+      ]
+    },
+    {
+      "t": "Workshops y sesiones prácticas",
+      "w": [
+        "Seguir instrucciones",
+        "Describir un error",
+        "Pedir ayuda al instructor",
+        "Explicar lo que hiciste"
+      ],
+      "roleEs": "un ayudante del workshop",
+      "role": "a workshop helper who walks over to help the learner fix a problem in a hands-on cloud lab",
+      "p": [
+        [
+          "I'm stuck on step ___.",
+          "Estoy atascado en el paso ___."
+        ],
+        [
+          "I'm getting an error that says ___.",
+          "Me aparece un error que dice ___."
+        ],
+        [
+          "I've been trying to ___ for ten minutes.",
+          "Llevo diez minutos intentando ___."
+        ],
+        [
+          "It worked before I changed ___.",
+          "Funcionaba antes de que cambiara ___."
+        ],
+        [
+          "Should I delete everything and start over?",
+          "¿Debería borrar todo y empezar de nuevo?"
+        ],
+        [
+          "Which region should I use?",
+          "¿Qué región debería usar?"
+        ],
+        [
+          "My account doesn't have permission to ___.",
+          "Mi cuenta no tiene permiso para ___."
+        ],
+        [
+          "Could you take a look at my screen?",
+          "¿Podrías mirar mi pantalla?"
+        ],
+        [
+          "I followed the instructions, but ___.",
+          "Seguí las instrucciones, pero ___."
+        ],
+        [
+          "Got it, it's working now.",
+          "Listo, ya funciona."
+        ]
+      ]
+    },
+    {
+      "t": "Networking y conversaciones largas",
+      "w": [
+        "Iniciar y mantener una conversación",
+        "Contar historias en pasado",
+        "Dar opiniones y discrepar con amabilidad",
+        "Cerrar y seguir en contacto"
+      ],
+      "roleEs": "un ingeniero en un evento de networking",
+      "role": "a cloud engineer from another country at an evening community mixer",
+      "p": [
+        [
+          "How did you get into ___?",
+          "¿Cómo llegaste a ___?"
+        ],
+        [
+          "That's interesting. Tell me more.",
+          "Qué interesante. Cuéntame más."
+        ],
+        [
+          "When I started, we used to ___.",
+          "Cuando empecé, solíamos ___."
+        ],
+        [
+          "If I were you, I would ___.",
+          "Si yo fuera tú, haría ___."
+        ],
+        [
+          "I see your point, but ___.",
+          "Entiendo tu punto, pero ___."
+        ],
+        [
+          "What's the biggest challenge you're facing?",
+          "¿Cuál es el mayor desafío que tienes?"
+        ],
+        [
+          "We had a similar problem last year.",
+          "Tuvimos un problema parecido el año pasado."
+        ],
+        [
+          "Let's connect on LinkedIn.",
+          "Conectemos en LinkedIn."
+        ],
+        [
+          "It was great talking to you.",
+          "Fue muy bueno conversar contigo."
+        ],
+        [
+          "Do you have a card or a QR code?",
+          "¿Tienes tarjeta o un código QR?"
+        ]
+      ]
+    },
+    {
+      "t": "Expo y explicar tu trabajo",
+      "w": [
+        "Preguntar en los stands",
+        "Explicar tu arquitectura",
+        "Comparar soluciones",
+        "Tu pitch de 60 segundos"
+      ],
+      "roleEs": "un expositor en un stand de la Expo",
+      "role": "a vendor at an Expo booth who asks about the learner's company, stack and pain points",
+      "p": [
+        [
+          "What problem does your product solve?",
+          "¿Qué problema resuelve su producto?"
+        ],
+        [
+          "How is this different from ___?",
+          "¿En qué se diferencia de ___?"
+        ],
+        [
+          "How is it priced?",
+          "¿Cómo se cobra?"
+        ],
+        [
+          "We run a SaaS platform for ___.",
+          "Tenemos una plataforma SaaS para ___."
+        ],
+        [
+          "Our architecture is multi-region, with ___.",
+          "Nuestra arquitectura es multi-región, con ___."
+        ],
+        [
+          "Our biggest pain point is ___.",
+          "Nuestro mayor dolor es ___."
+        ],
+        [
+          "It's faster, but it's more expensive.",
+          "Es más rápido, pero es más caro."
+        ],
+        [
+          "Could you send me more information?",
+          "¿Me podría enviar más información?"
+        ],
+        [
+          "I'm just looking, thanks.",
+          "Solo estoy mirando, gracias."
+        ],
+        [
+          "Does it integrate with ___?",
+          "¿Se integra con ___?"
+        ]
+      ]
+    },
+    {
+      "t": "Imprevistos y salud",
+      "w": [
+        "Vuelos cambiados y equipaje perdido",
+        "Farmacia y médico",
+        "Objetos perdidos",
+        "Pedir ayuda urgente"
+      ],
+      "roleEs": "un agente de aerolínea y un farmacéutico",
+      "role": "an airline agent at a rebooking desk after a cancelled flight (and later a pharmacist)",
+      "p": [
+        [
+          "My flight was cancelled. Can you rebook me?",
+          "Me cancelaron el vuelo. ¿Me puede reprogramar?"
+        ],
+        [
+          "I lost my badge. What should I do?",
+          "Perdí mi credencial. ¿Qué debo hacer?"
+        ],
+        [
+          "I left my phone in the taxi.",
+          "Dejé mi teléfono en el taxi."
+        ],
+        [
+          "I need something for a headache.",
+          "Necesito algo para el dolor de cabeza."
+        ],
+        [
+          "I don't feel well. Is there a clinic nearby?",
+          "No me siento bien. ¿Hay una clínica cerca?"
+        ],
+        [
+          "Could you help me, please? It's urgent.",
+          "¿Me puede ayudar, por favor? Es urgente."
+        ],
+        [
+          "Please call 911.",
+          "Por favor llame al 911."
+        ],
+        [
+          "My card was declined. Can I try another one?",
+          "Me rechazaron la tarjeta. ¿Puedo probar con otra?"
+        ],
+        [
+          "Who can I talk to about this?",
+          "¿Con quién puedo hablar sobre esto?"
+        ],
+        [
+          "Could you write that down for me?",
+          "¿Me lo podría anotar?"
+        ]
+      ]
+    },
+    {
+      "t": "Simulacro completo y seguimiento",
+      "w": [
+        "El viaje completo de ida",
+        "Un día completo en el evento",
+        "Networking y Expo sin ayuda",
+        "Emails y mensajes de seguimiento"
+      ],
+      "roleEs": "varios personajes de un día completo",
+      "role": "a game master who runs a full re:Invent day, switching characters (taxi driver, registration staff, speaker, attendee, vendor) and announcing each switch",
+      "p": [
+        [
+          "It was nice meeting you at re:Invent.",
+          "Fue un gusto conocerte en el re:Invent."
+        ],
+        [
+          "Following up on our conversation about ___.",
+          "Retomo nuestra conversación sobre ___."
+        ],
+        [
+          "As promised, here's ___.",
+          "Como te prometí, aquí está ___."
+        ],
+        [
+          "Would you be open to a quick call next week?",
+          "¿Te parece una llamada corta la próxima semana?"
+        ],
+        [
+          "Looking forward to staying in touch.",
+          "Espero que sigamos en contacto."
+        ],
+        [
+          "I learned a lot from your session.",
+          "Aprendí mucho en tu sesión."
+        ],
+        [
+          "Let me get back to you on that.",
+          "Déjame volver contigo sobre eso."
+        ],
+        [
+          "Sorry, I didn't catch your name.",
+          "Perdón, no me quedé con tu nombre."
+        ],
+        [
+          "That makes sense.",
+          "Tiene sentido."
+        ],
+        [
+          "See you at the next one!",
+          "¡Nos vemos en el próximo!"
+        ]
+      ]
+    }
+  ]
+}

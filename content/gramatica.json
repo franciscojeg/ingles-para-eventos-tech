@@ -1,0 +1,232 @@
+{
+  "GRAM": {
+    "basico": [
+      [
+        "El verbo to be",
+        "Sirve para decir quién eres, de dónde vienes y cómo estás.",
+        "I am from Chile. / She is an engineer."
+      ],
+      [
+        "Presente simple",
+        "Para rutinas y hechos. Con he/she/it el verbo lleva -s. Preguntas con do/does.",
+        "I work in sales. / Does she work here?"
+      ],
+      [
+        "There is / there are y can",
+        "Para decir qué hay y pedir cosas.",
+        "There is a problem with my room. / Can I have water?"
+      ],
+      [
+        "Contables e incontables",
+        "How many para cosas que se cuentan, how much para las que no.",
+        "How much is it? / How many bags do you have?"
+      ],
+      [
+        "Futuro con going to",
+        "Para planes que ya decidiste.",
+        "I'm going to attend the keynote."
+      ],
+      [
+        "Presente continuo",
+        "Para lo que pasa ahora mismo: am/is/are + -ing.",
+        "I'm listening to the speaker now."
+      ],
+      [
+        "Preguntas con what, where, how",
+        "El verbo auxiliar va antes del sujeto.",
+        "Where is the session? / How does it work?"
+      ],
+      [
+        "Pasado simple regular",
+        "Verbo + -ed. En preguntas y negaciones se usa did.",
+        "I worked late yesterday. / Did you enjoy it?"
+      ],
+      [
+        "Pasado simple irregular",
+        "Verbos que cambian: go/went, see/saw, have/had.",
+        "I went to the Expo and saw a demo."
+      ],
+      [
+        "Comparativos",
+        "Palabras cortas + -er, largas con more.",
+        "This option is cheaper. / It's more secure."
+      ],
+      [
+        "Can, could y should",
+        "Poder, pedir con cortesía y aconsejar.",
+        "Could you help me? / You should try it."
+      ],
+      [
+        "Repaso: presente, pasado y futuro",
+        "Usa los tres tiempos en una misma historia.",
+        "I work in tech. I came for re:Invent. I'm going to learn a lot."
+      ]
+    ],
+    "intermedio": [
+      [
+        "Presente simple vs presente continuo",
+        "Rutina o hecho permanente (I work) frente a algo temporal o de ahora (I'm working).",
+        "I work in Customer Success, but this week I'm working from Las Vegas."
+      ],
+      [
+        "Pasado simple vs present perfect",
+        "Pasado con fecha terminada (I went in 2025) frente a experiencia sin fecha o que conecta con hoy (I've been).",
+        "I've been to the U.S. twice. I went to Miami last year."
+      ],
+      [
+        "Will, going to y presente continuo para el futuro",
+        "Will para decidir en el momento, going to para planes, presente continuo para citas fijas.",
+        "I'll take the shuttle. I'm going to see the keynote. I'm meeting a friend at 6."
+      ],
+      [
+        "Peticiones corteses",
+        "Could you, would you mind + -ing, I'd like.",
+        "Would you mind repeating the question?"
+      ],
+      [
+        "Present perfect con for y since",
+        "For para duración, since para punto de inicio. Have you ever para experiencias.",
+        "I've worked here since March. / Have you ever used PrivateLink?"
+      ],
+      [
+        "Voz pasiva",
+        "Cuando importa la acción más que quién la hace: be + participio.",
+        "The service was announced today. It is deployed in three regions."
+      ],
+      [
+        "Preguntas indirectas",
+        "Después de Could you tell me / Do you know, el orden vuelve a ser afirmativo.",
+        "Could you tell me where the room is? (no: where is the room)"
+      ],
+      [
+        "Past continuous y present perfect continuous",
+        "Acción en curso en el pasado (I was working when...) y acción que empezó antes y sigue (I've been trying).",
+        "I've been trying to deploy this for ten minutes."
+      ],
+      [
+        "Second conditional y used to",
+        "Situaciones hipotéticas (If I were...) y hábitos del pasado (we used to...).",
+        "If I had more time, I would test it. We used to run everything on-premises."
+      ],
+      [
+        "Comparativos, superlativos y conectores",
+        "Comparar opciones y unir ideas: however, although, whereas.",
+        "It's the fastest option. However, it's more expensive."
+      ],
+      [
+        "Modales de deducción y consejo",
+        "Must, might, can't para suponer; should have para lo que conviene haber hecho.",
+        "It might be a permissions issue. You should have checked the region."
+      ],
+      [
+        "Repaso: elegir el tiempo correcto",
+        "Antes de hablar pregúntate: ¿rutina, ahora, experiencia, pasado cerrado o plan?",
+        "I usually work remotely, but today I'm at the Expo. I've met five people and I met your colleague yesterday."
+      ]
+    ],
+    "avanzado": [
+      [
+        "Verbos de estado",
+        "Know, need, believe y otros casi no van en continuo.",
+        "I know what you mean (no: I'm knowing)."
+      ],
+      [
+        "Past perfect para narrar",
+        "Lo que pasó antes de otro hecho pasado.",
+        "By the time I arrived, the session had started."
+      ],
+      [
+        "Futuro continuo y futuro perfecto",
+        "Algo en curso en el futuro y algo terminado antes de un punto.",
+        "I'll be presenting at 3. I'll have finished the lab by then."
+      ],
+      [
+        "Lenguaje diplomático",
+        "Suavizar peticiones y críticas.",
+        "I was wondering whether we could revisit that."
+      ],
+      [
+        "Phrasal verbs de viaje y trabajo",
+        "Check in, set up, roll out, figure out, follow up.",
+        "We rolled it out gradually and figured out the issue later."
+      ],
+      [
+        "Pasiva avanzada y reporting",
+        "It is expected that..., X is said to be...",
+        "It's expected to be generally available next year."
+      ],
+      [
+        "Question tags y preguntas con preposición final",
+        "Confirmar y preguntar con naturalidad.",
+        "You've used it before, haven't you? / What is it built on?"
+      ],
+      [
+        "Third conditional",
+        "Lamentos e hipótesis sobre el pasado.",
+        "If we had known, we would have used another region."
+      ],
+      [
+        "Mixed conditionals y wish",
+        "Mezclar pasado y presente; expresar deseos.",
+        "If I had studied more, I'd be more fluent now. I wish I had asked."
+      ],
+      [
+        "Hedging y precisión",
+        "Sonar cuidadoso y profesional.",
+        "It seems that latency is the main issue, arguably."
+      ],
+      [
+        "Inversión y frases de énfasis",
+        "Not only... but also, What I need is...",
+        "Not only is it faster, but it's also cheaper."
+      ],
+      [
+        "Fluidez natural",
+        "Muletillas y collocations para ganar tiempo y sonar nativo.",
+        "That's a good question. Let me think about it for a second."
+      ]
+    ]
+  },
+  "TENSES": [
+    [
+      "Presente simple",
+      "Rutinas y hechos",
+      "I work in Customer Success."
+    ],
+    [
+      "Presente continuo",
+      "Ahora o temporal",
+      "I'm attending a workshop right now."
+    ],
+    [
+      "Pasado simple",
+      "Terminado, con momento definido",
+      "I arrived yesterday."
+    ],
+    [
+      "Present perfect",
+      "Experiencia o resultado hoy, sin fecha",
+      "I've been to three sessions today."
+    ],
+    [
+      "Present perfect continuous",
+      "Empezó antes y sigue",
+      "I've been waiting for 20 minutes."
+    ],
+    [
+      "Futuro con going to",
+      "Plan ya decidido",
+      "I'm going to visit the Expo."
+    ],
+    [
+      "Futuro con will",
+      "Decisión en el momento o promesa",
+      "I'll send you the link."
+    ],
+    [
+      "Condicional (would)",
+      "Hipótesis y cortesía",
+      "I would choose the multi-region option."
+    ]
+  ]
+}

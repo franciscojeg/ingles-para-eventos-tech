@@ -1,0 +1,44 @@
+{
+  "LEVELS": {
+    "basico": {
+      "n": "Básico",
+      "d": "Entiendo frases simples y me cuesta armar oraciones.",
+      "cefr": "A2",
+      "rate": 0.85
+    },
+    "intermedio": {
+      "n": "Intermedio",
+      "d": "Entiendo bastante, pero me faltan palabras y me enredo con los tiempos verbales.",
+      "cefr": "B1-B2",
+      "rate": 0.95
+    },
+    "avanzado": {
+      "n": "Avanzado",
+      "d": "Me comunico bien y quiero sonar más natural y preciso.",
+      "cefr": "C1",
+      "rate": 1
+    }
+  },
+  "WEAK": {
+    "tiempos": "Tiempos verbales",
+    "vocab": "Vocabulario",
+    "escuchar": "Entender cuando hablan rápido",
+    "preguntas": "Hacer preguntas",
+    "small": "Small talk",
+    "pron": "Pronunciación"
+  },
+  "CATS": {
+    "tiempos_verbales": "Tiempos verbales",
+    "vocabulario": "Vocabulario",
+    "preposiciones": "Preposiciones",
+    "articulos": "Artículos",
+    "orden": "Orden de palabras",
+    "concordancia": "Concordancia",
+    "otro": "Otro"
+  },
+  "LISTEN": {
+    "basico": "Video corto (5 a 8 min) en inglés con subtítulos en inglés, a velocidad 0.8x. Escúchalo dos veces y anota 5 palabras que reconociste.",
+    "intermedio": "Un fragmento de 10 minutos de una charla de re:Invent en el canal oficial de AWS Events en YouTube, con subtítulos en inglés a 0.9x. Después resume en voz alta en 3 frases.",
+    "avanzado": "Un fragmento de charla nivel 300 o 400 sin subtítulos a velocidad normal. Anota preguntas que harías al speaker y resume en inglés en 1 minuto."
+  }
+}
