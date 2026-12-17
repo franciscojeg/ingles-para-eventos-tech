@@ -48,7 +48,9 @@ main{max-width:1240px;margin:auto;padding:24px 16px 60px}
 .ph:first-child{border-top:0}
 .ph div{flex:1}
 .ph .en{font-weight:600}
-.say{display:none}.has-tts .say{display:inline-flex;align-items:center}
+.say{display:inline-flex;align-items:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(92vw,520px);background:#222;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:.95rem;z-index:50;display:none}
+#toast.on{display:block}
 .pill{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:600}
 .stack-sm>*+*{margin-top:16px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -509,7 +511,7 @@ Also add to the JSON: "pronunciation":[{"heard":"word or words as transcribed","
     }
     chat.msgs.push({who:"tu",text:String(v.reply||"…"),hint:v.hint?String(v.hint):"",words:Array.isArray(v.words)?v.words.filter(w=>w&&w.en).slice(0,2).map(w=>({en:String(w.en),es:String(w.es||"")})):[]});
     chat.busy=false;render();
-    if(!S.profile.voiceOff||chat.audio)say(String(v.reply||""));
+    if(!S.profile.voiceOff||chat.audio)say(String(v.reply||""),0,!!chat.sayWarned),chat.sayWarned=true;
   }catch(e){
     chat.busy=false;
     chat.err=e?.code==="not_granted"?"No diste permiso para que la app consulte a Claude. Puedes volver a intentarlo con Nueva conversación.":e?.code==="rate_limited"?"Llegaste al límite de uso por ahora. Intenta de nuevo en unos minutos.":"No pude obtener respuesta. Intenta enviar de nuevo.";
@@ -539,24 +541,51 @@ async function finish(){
 
 /* ================= VOZ ================= */
 let micOn=false;
-function say(text,rate){
-  if(!tts||!text||micOn)return;
-  tts.speak(String(text).slice(0,1900),{language:"en",rate:rate||LEVELS[S.profile?.level||"intermedio"].rate}).catch(()=>{});
+let toastT=null,heardSpeaking=false;
+function toast(msg){let t=$("toast");if(!t){t=el("div",{id:"toast",role:"status","aria-live":"polite"});document.body.append(t)}t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),7000)}
+const webSpeech=typeof window!=="undefined"&&window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
+function webSay(text,rate){
+  if(!webSpeech)return false;
+  try{
+    webSpeech.cancel();
+    const u=new SpeechSynthesisUtterance(String(text).slice(0,1900));u.lang="en-US";u.rate=rate||1;
+    const vs=webSpeech.getVoices()||[];const v=vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
+    u.onstart=()=>{ttsSpeaking=true;refreshVoiceBar()};u.onend=u.onerror=()=>{ttsSpeaking=false;refreshVoiceBar()};
+    webSpeech.speak(u);return true;
+  }catch(e){return false}
+}
+function refreshVoiceBar(){if(tab!=="chat")return;const b=document.querySelector(".voicebar");if(b)b.replaceWith(voiceBar())}
+const SAY_ERR={busy:"No puedo hablar ahora porque el micrófono o una llamada de voz está usando el audio. Termina la llamada o el dictado y vuelve a pulsar Escuchar.",not_granted:"La voz está desactivada para esta app en esta ventana. Ábrela en Chrome o Edge con tu cuenta de Claude para escucharla.",rate_limited:"Usaste mucho la voz en poco rato. Espera un minuto y vuelve a intentarlo."};
+function say(text,rate,quiet){
+  if(!text)return;
+  if(micOn){if(!quiet)toast("Primero termina de hablar: pulsa Listo y luego Escuchar.");return}
+  const r=rate||LEVELS[S.profile?.level||"intermedio"].rate;
+  if(!tts){if(!webSay(text,r)&&!quiet)toast("La voz no está disponible en esta ventana. Abre la app en Chrome o Edge con tu cuenta de Claude para escuchar las frases.");return}
+  const NOSOUND="Si no escuchas nada, es porque esta ventana de Claude no deja reproducir la voz (pasa durante una llamada de voz). Abre la app en Chrome o Edge con tu cuenta de Claude y ahí sí suena.";
+  let failed=false;const t0=Date.now();heardSpeaking=false;
+  const chk=setTimeout(()=>{if(!failed&&!heardSpeaking&&!quiet)toast(NOSOUND)},3000);
+  tts.speak(String(text).slice(0,1900),{language:"en",rate:r}).then(()=>{if(!heardSpeaking&&Date.now()-t0<400){clearTimeout(chk);if(!quiet)toast(NOSOUND)}}).catch(e=>{
+    failed=true;clearTimeout(chk);
+    const c=e?.code||"";
+    if(c==="viewer_stopped"||c==="stopped"||c==="replaced")return;
+    if(webSay(text,r))return;
+    if(!quiet)toast(SAY_ERR[c]||"No pude reproducir el audio aquí. Si estás en una llamada de voz, termínala y vuelve a intentarlo, o abre la app en Chrome o Edge.");
+  });
 }
 function setVoice(on){
   S.profile.voiceOff=!on;save("state");
-  if(!on&&tts)try{tts.stop()}catch(e){}
+  if(!on){if(tts)try{tts.stop()}catch(e){}if(webSpeech)try{webSpeech.cancel()}catch(e){}}
   render();
 }
 function lastTutor(){for(let i=chat.msgs.length-1;i>=0;i--)if(chat.msgs[i].who==="tu")return chat.msgs[i];return null}
 function voiceBar(){
   const v=el("div",{cls:"voicebar"});
-  if(ttsState==="ok"){
+  if(ttsState==="ok"||ttsState==="web"){
     const on=!S.profile.voiceOff;
     v.append(el("button",{type:"button",id:"voiceb","aria-pressed":String(on),on:{click:()=>setVoice(!on)}},on?"Silenciar voz":"Activar voz"));
     const lt=lastTutor();
     if(lt)v.append(el("button",{type:"button",on:{click:()=>say(lt.text)}},"Repetir última"),el("button",{type:"button",on:{click:()=>say(lt.text,.75)}},"Más lento"));
-    if(ttsSpeaking)v.append(el("button",{type:"button",on:{click:()=>{try{tts.stop()}catch(e){}}}},"Detener voz"));
+    if(ttsSpeaking)v.append(el("button",{type:"button",on:{click:()=>{if(tts)try{tts.stop()}catch(e){}if(webSpeech)try{webSpeech.cancel()}catch(e){}ttsSpeaking=false;refreshVoiceBar()}}},"Detener voz"));
     v.append(el("span",{cls:"st"},ttsSpeaking?"El tutor está hablando…":on?"El tutor te habla en voz alta.":"Voz en silencio: solo texto."));
   }else if(ttsState==="no"){
     v.append(el("span",{cls:"st"},"La voz del tutor no está disponible en esta ventana. Funciona al abrir la app con tu cuenta de Claude en Chrome o Edge, o en la app de escritorio de Claude actualizada."));
@@ -621,11 +650,11 @@ function start(data){
   if(data&&data.chat)chat=Object.assign(chat,data.chat,{busy:false});
   render();
   window.claude?.hot?.snapshot?.(()=>({tab,chat:{scen:chat.scen,audio:!!chat.audio,topic:chat.topic||"",msgs:chat.msgs,summary:chat.summary,draft:chat.draft||""}}));
-  const use=window.claude?.use;if(!use){cloud="local";ttsState="no";micState="no";render();setSync();return}
+  const use=window.claude?.use;if(!use){cloud="local";ttsState=webSpeech?"web":"no";micState="no";render();setSync();return}
   const tmo=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
   use("tts").then(t=>{if(t){tts=t;ttsState="ok";document.body.classList.add("has-tts");
-      try{t.onState(({state})=>{const was=ttsSpeaking;ttsSpeaking=state==="speaking";if(was!==ttsSpeaking&&tab==="chat"){const b=document.querySelector(".voicebar");if(b)b.replaceWith(voiceBar())}})}catch(e){}
-    }else ttsState="no";if(tab==="chat")render()}).catch(()=>{ttsState="no";if(tab==="chat")render()});
+      try{t.onState(({state})=>{const was=ttsSpeaking;ttsSpeaking=state==="speaking";if(ttsSpeaking)heardSpeaking=true;if(was!==ttsSpeaking&&tab==="chat"){const b=document.querySelector(".voicebar");if(b)b.replaceWith(voiceBar())}})}catch(e){}
+    }else ttsState=webSpeech?"web":"no";if(tab==="chat")render()}).catch(()=>{ttsState=webSpeech?"web":"no";if(tab==="chat")render()});
   use("dictation").then(d=>{if(!d){micState="no";if(tab==="chat")render();return}mic=d;micState="ok";document.body.classList.add("has-mic");if(tab==="chat")render();
     d.onPartial(({text})=>{if(chat.micMode==="pron")return;const ta=$("msg");if(ta)ta.value=[chat.base,text].filter(Boolean).join(" ")});
     d.onFinal(({text})=>{if(chat.micMode==="pron"){if(chat.pron)chat.pron.heard=[chat.pron.heard,text].filter(Boolean).join(" ").trim();return}
