@@ -76,8 +76,18 @@ legend{font-weight:700;font-size:18px;margin-bottom:10px}
 .hint{font-size:14px;color:var(--mut);align-self:flex-start;max-width:88%}
 .composer{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
 .composer textarea{flex:1;min-height:52px;max-height:160px;border:1px solid var(--ln);border-radius:12px;padding:12px;background:var(--bg);resize:vertical}
-.mic{display:none}.has-mic .mic{display:inline-block}
+.mic{display:inline-block;font-weight:600}
 .mic.on{background:var(--acc);color:#fff}
+.voicebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.voicebar .st{font-size:.9rem;color:var(--mut)}
+.michelp{margin-top:10px}
+.mic.big{font-size:1.15rem;padding:16px 28px;border-radius:999px;background:var(--acc);color:#fff;border:0;min-width:200px}
+.mic.big.on{background:#c0392b}
+.speakrow{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.speakrow .st{font-size:.9rem;color:var(--mut)}
+.pron{max-width:none;border-left:4px solid var(--acc2,#FABB0C)}
+.pron .h{font-weight:700;margin:0 0 6px}
+.prac{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg2,rgba(127,127,127,.08))}
 .typing{color:var(--mut);font-size:14px}
 /* plan */
 .mod{border-top:1px solid var(--ln)}
@@ -150,7 +160,7 @@ let S=blank();
 try{const x=JSON.parse(localStorage.getItem(LS)||"null");if(x)S=Object.assign(blank(),x)}catch(e){}
 let db=null,uid=null,cloud="pending",dirty=false;
 let tab="hoy",chat={scen:null,msgs:[],busy:false,summary:null,done:false};
-let tts=null,mic=null,sampleFn=null,speaking=null;
+let tts=null,mic=null,sampleFn=null,speaking=null,ttsState="pending",micState="pending",ttsSpeaking=false;
 
 const pad=n=>String(n).padStart(2,"0");
 const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -225,7 +235,7 @@ function onboarding(edit,M){
   </form>`;
   w.querySelector("#ob").addEventListener("submit",e=>{
     e.preventDefault();const f=e.target,val=n=>f.querySelector("[name="+n+"]:checked")?.value;
-    const np={level:val("level")||"intermedio",minutes:Number(val("minutes")||30),area:val("area")||"cloud",weak:[...f.querySelectorAll("[name=weak]:checked")].map(x=>x.value),name:$("obname").value.trim().slice(0,40),event:$("obevent").value,start:(S.profile&&!(edit&&$("obreset").checked))?S.profile.start:today(),autoSpeak:S.profile?.autoSpeak??false};
+    const np={level:val("level")||"intermedio",minutes:Number(val("minutes")||30),area:val("area")||"cloud",weak:[...f.querySelectorAll("[name=weak]:checked")].map(x=>x.value),name:$("obname").value.trim().slice(0,40),event:$("obevent").value,start:(S.profile&&!(edit&&$("obreset").checked))?S.profile.start:today(),voiceOff:!!S.profile?.voiceOff};
     S.profile=np;save("state");tab="hoy";render();scrollTo(0,0);
   });
   if(M)M.append(w);return w;
@@ -345,10 +355,10 @@ function viewChat(M){
   const curMod=info(today()).mi;
   const opts=[["m"+curMod,"Este mes: "+MODS[curMod].t],["libre","Charla libre: tú eliges el tema"],["repaso","Repaso de mis errores"],...EXTRA.map((x,i)=>["x"+i,"Escena clave: "+x.t]),...MODS.map((m,i)=>["m"+i,(i+1)+". "+m.t])];
   opts.forEach(([v,t],j)=>{const o=el("option",{value:v},t);if(v===chat.scen&&(j<3||v!=="m"+curMod))o.selected=true;sel.append(o)});
-  head.append(el("div",{style:"flex:1"},el("h2",null,chat.scen?scenInfo(chat.scen).t:"Conversar en inglés"),el("p",{cls:"mut"},"Practica una situación del viaje o conversa de lo que quieras. Escribe o habla en inglés: te respondo como en la vida real y te corrijo con calma, en español.")));
+  head.append(el("div",{style:"flex:1"},el("h2",null,chat.scen?scenInfo(chat.scen).t:"Conversar en inglés"),el("p",{cls:"mut"},"Habla en inglés en voz alta: te respondo con voz como en la vida real, te corrijo con calma en español y te ayudo con la pronunciación. Puedes escribir si lo necesitas, pero la idea es soltar la lengua.")));
   M.append(head);
   const ctr=el("div",{cls:"row",style:"margin-bottom:12px"},sel,el("button",{cls:"pri",type:"button",on:{click:()=>startChat(sel.value,sel.value==="libre"?($("topic")?.value||""):"")}},chat.scen?"Nueva conversación":"Empezar"));
-  const auto=el("label",{cls:"row say",style:"gap:6px"},el("input",{type:"checkbox",id:"autosp",style:"width:22px;height:22px;accent-color:var(--acc)"}),"Leer respuestas en voz alta");
+  const auto=el("label",{cls:"row say",style:"gap:6px"},el("input",{type:"checkbox",id:"autosp",style:"width:22px;height:22px;accent-color:var(--acc)"}),"Voz del tutor");
   const aud=el("label",{cls:"row say",style:"gap:6px"},el("input",{type:"checkbox",id:"audmode",style:"width:22px;height:22px;accent-color:var(--acc)"}),"Solo audio (como teléfono o drive-thru)");
   ctr.append(auto,aud);M.append(ctr);
   setTimeout(()=>{const a=$("audmode");if(a){a.checked=!!chat.audio;a.onchange=()=>{chat.audio=a.checked;render()}}});
@@ -361,7 +371,7 @@ function viewChat(M){
   tp.append(el("b",null,"¿De qué quieres conversar?"),el("p",{cls:"mut"},"Cualquier tema sirve: te respondo y te corrijo igual."),ti,chips);
   sel.addEventListener("change",()=>{tp.hidden=sel.value!=="libre"});
   M.append(tp);
-  setTimeout(()=>{const a=$("autosp");if(a){a.checked=!!p.autoSpeak;a.onchange=()=>{p.autoSpeak=a.checked;save("state")}}});
+  setTimeout(()=>{const a=$("autosp");if(a){a.checked=!p.voiceOff;a.onchange=()=>{setVoice(a.checked)}}});
   const box=el("div",{cls:"card"});
   const list=el("div",{cls:"chat",id:"chatlist","aria-live":"polite"});
   if(!chat.scen)list.append(el("p",{cls:"empty"},"Elige una situación y pulsa Empezar. Te recomiendo la del mes: "+MODS[curMod].t+"."));
@@ -373,12 +383,20 @@ function viewChat(M){
     const ta=el("textarea",{id:"msg",placeholder:"Write in English…","aria-label":"Tu mensaje en inglés",rows:"2"});
     ta.value=chat.draft||"";ta.addEventListener("input",()=>chat.draft=ta.value);
     ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
-    const micB=el("button",{cls:"mic"+(micOn?" on":""),type:"button",id:"micb","aria-label":"Hablar"},micOn?"Detener":"Hablar");
-    micB.addEventListener("click",toggleMic);
+    const micMsg=micOn&&chat.micMode!=="pron";
+    const micB=el("button",{cls:"mic big"+(micMsg?" on":""),type:"button",id:"micb","aria-label":micMsg?"Terminar de hablar y enviar":"Responder hablando en inglés"},micMsg?"Listo, enviar":"Hablar");
+    micB.addEventListener("click",()=>toggleMic("msg"));
+    if(chat.busy)micB.disabled=true;
     const sb=el("button",{cls:"pri",type:"button",on:{click:send}},"Enviar");
     if(chat.busy)sb.disabled=true;
-    box.append(el("div",{cls:"composer"},ta,micB,sb));
-    box.append(el("p",{cls:"note"},"En el celular puedes usar el micrófono de tu teclado para dictar en inglés."));
+    if(chat.pron)box.append(pracNode());
+    if(micState!=="no"){
+      box.append(el("div",{cls:"speakrow"},micB,el("span",{cls:"st",id:"micst"},micMsg?"Te escucho. Habla en inglés y pulsa Listo, enviar.":"Pulsa Hablar y responde en voz alta. Escribir es opcional.")));
+      ta.placeholder="O escribe aquí si lo prefieres…";ta.rows=1;
+      box.append(el("div",{cls:"composer"},ta,sb));
+    }else box.append(el("div",{cls:"composer"},ta,micB,sb));
+    box.append(voiceBar());
+    if(chat.micHelp||micState==="no")box.append(micHelpNode());
     const learnerTurns=chat.msgs.filter(m=>m.who==="yo").length;
     if(learnerTurns>=3&&!chat.summary)box.append(el("div",{style:"margin-top:12px"},el("button",{type:"button",on:{click:finish}},"Terminar y ver mi resumen")));
     if(chat.summary)box.append(summaryNode(chat.summary));
@@ -394,15 +412,26 @@ function msgNodes(m,i){
       return[b];
     }
     const b=el("div",{cls:"msg tu"},m.text);
-    const t=el("div",{cls:"tools"},el("button",{cls:"say",type:"button",on:{click:()=>say(m.text)}},"Escuchar"));
+    const t=el("div",{cls:"tools"},el("button",{cls:"say",type:"button",on:{click:()=>say(m.text)}},"Repetir"),el("button",{cls:"say",type:"button",on:{click:()=>say(m.text,.75)}},"Más lento"));
     if(m.es)t.append(el("span",{cls:"mut",style:"display:block;width:100%"},m.es));
     else t.append(el("button",{type:"button",on:{click:()=>translate(i)}},"Ver en español"));
     (m.words||[]).forEach(w=>t.append(el("button",{type:"button",title:w.es,on:{click:e=>{addVocab(w.en,w.es);e.target.textContent="Guardada: "+w.en;e.target.disabled=true}}},"Guardar \u201c"+w.en+"\u201d")));
     b.append(t);
     const out=[b];if(m.hint)out.push(el("div",{cls:"hint"},"Idea para responder: "+m.hint));return out;
   }
-  const out=[el("div",{cls:"msg yo"},m.text)];
+  const out=[el("div",{cls:"msg yo"},(m.voice?"🎙 ":"")+m.text)];
   const c=m.fix;
+  if(m.pron||m.sound){
+    const pc=el("div",{cls:"fix pron"},el("p",{cls:"h"},"Pronunciación"));
+    (m.pron||[]).forEach(x=>{
+      pc.append(el("p",null,"Se escuchó \u201c"+x.heard+"\u201d y querías decir \u201c"+x.target+"\u201d. "+x.tip+(x.say?" Suena como: "+x.say+".":"")));
+      pc.append(el("div",{cls:"tools"},el("button",{cls:"say",type:"button",on:{click:()=>say(x.target,.8)}},"Escuchar \u201c"+x.target+"\u201d"),el("button",{type:"button",on:{click:()=>startPrac(x.target)}},"Practicar")));
+    });
+    if(m.sound){const x=m.sound;
+      pc.append(el("p",{cls:m.pron?"mut":""},(m.pron?"Además, ":"Se te entendió bien. Para sonar más natural: ")+"\u201c"+x.word+"\u201d. "+x.tip+(x.say?" Suena como: "+x.say+".":"")));
+      pc.append(el("div",{cls:"tools"},el("button",{cls:"say",type:"button",on:{click:()=>say(x.word,.8)}},"Escuchar"),el("button",{type:"button",on:{click:()=>startPrac(x.word)}},"Practicar")));}
+    out.push(pc);
+  }
   if(c){
     if(!c.has_errors)out.push(el("div",{cls:"fix good"},"Bien dicho. "+(c.praise||"")+(c.natural&&c.natural.trim()!==m.text.trim()?" Otra forma natural: \u201c"+c.natural+"\u201d":"")));
     else{
@@ -433,13 +462,14 @@ Learner level: ${L.n} (about CEFR ${L.cefr}). Work area: ${AREAS[p.area]}. ${p.a
 Scenario: you play ${sc.role}. Stay in character and keep it realistic.
 Style of your in-character reply: ${p.level==="basico"?"very simple words, short sentences, max 2 sentences":p.level==="intermedio"?"natural but clear, 1 to 3 sentences, occasionally use useful vocabulary":"natural native speed and idioms, 1 to 3 sentences"}. End with a question so the learner keeps talking.
 The learner understands much more than they can say: they tend to think in Spanish and freeze. Be patient and confidence-building. If they write in Spanish, seem stuck or write very little, give them the English sentence and a simple sentence starter, and keep going.
-This month's grammar focus is "${g[0]}": when natural, create chances for the learner to use it.`;
+This month's grammar focus is "${g[0]}": when natural, create chances for the learner to use it.
+This is a spoken conversation practice: your reply is read aloud to the learner, so write it the way people talk, with no lists, emojis or symbols.`;
   if(chat.audio)s+="\nThis is an audio-only situation (phone call or intercom): the learner cannot see you. Talk like real phone or intercom speech, with typical service phrases, and sometimes ask them to spell or confirm something. Keep each reply short so it is easy to follow by ear.";
   if(chat.scen==="repaso"){const e=S.errors.slice(-10);s+="\nPrevious mistakes (original -> corrected): "+(e.length?e.map(x=>JSON.stringify(x.you)+" -> "+JSON.stringify(x.fix)).join("; "):"none yet; focus on verb tenses");}
   return s;
 }
 function transcript(){return chat.msgs.slice(-14).map(m=>(m.who==="tu"?"Partner: ":"Learner: ")+m.text).join("\n")}
-async function turn(userText){
+async function turn(userText,voice){
   const sm=await getSample();
   if(!sm){chat.err="La conversación necesita abrir esta app con tu cuenta de Claude. Aquí no está disponible.";render();return}
   chat.busy=true;chat.err=null;render();
@@ -448,13 +478,15 @@ async function turn(userText){
   if(userText==null){
     prompt+=`Start the role-play now with ONE opening line in character (in English). Return only JSON: {"reply":"your opening line","hint":"${p.level==="avanzado"?"":"in Spanish, a short idea of what the learner could answer"}","words":[{"en":"useful word or phrase from your line","es":"Spanish meaning"}]} with 0 to 2 words.`;
   }else{
-    prompt+=`The learner just wrote: ${JSON.stringify(userText)}
+    if(voice)prompt+=`The learner SPOKE their last message out loud. It is an automatic speech-to-text transcript: ignore punctuation and capital letters. A word that does not fit the context is probably a pronunciation problem (the recognizer heard a different word): report it in "pronunciation" and do not treat it as a grammar or vocabulary mistake.\n`;
+    prompt+=`The learner just ${voice?"said":"wrote"}: ${JSON.stringify(userText)}
 1) Check ONLY that last learner message for mistakes: verb tenses, word choice, prepositions, articles, word order, agreement, or unnatural phrasing. Ignore missing final punctuation and capital letters. If they wrote in Spanish or mixed languages, give the English version as the correction.
 2) Explanations go in neutral Latin American Spanish, kind and encouraging, 1 to 3 short sentences, saying what was wrong and why (for tenses, name the tense and when it is used).
 3) Then continue the conversation in character.
 Return only JSON:
 {"correction":{"has_errors":true|false,"corrected":"minimal fix of their sentence","natural":"how a native speaker would naturally say it","explanation":"Spanish explanation, empty if no errors","category":"tiempos_verbales|vocabulario|preposiciones|articulos|orden|concordancia|otro","praise":"one short encouraging note in Spanish"},"reply":"your in-character reply in English","hint":"${p.level==="avanzado"?"":"Spanish: short idea of what the learner could answer next"}","words":[{"en":"","es":""}]}
-"words" has 0 to 2 useful words or phrases from your reply with Spanish meaning.`;
+"words" has 0 to 2 useful words or phrases from your reply with Spanish meaning.${voice?`
+Also add to the JSON: "pronunciation":[{"heard":"word or words as transcribed","target":"what they most likely meant to say","tip":"neutral Latin American Spanish, 1 to 2 short sentences: which sound to change and how, compared with Spanish sounds","say":"simple respelling for a Spanish speaker, with the stressed syllable marked"}] with 0 to 2 items (empty array when nothing looks misheard), and "sound_tip":{"word":"one word or short phrase they used that Spanish speakers often mispronounce (th, v and b, final -ed, initial s plus consonant, short and long vowels, word stress)","tip":"Spanish, 1 short sentence","say":"simple respelling"} or null.`:""}`;
   }
   try{
     const r=await sm.json(prompt,{modelTier:"default",cache:false});
@@ -465,9 +497,19 @@ Return only JSON:
       if(last&&last.who==="yo"&&c){last.fix={has_errors:!!c.has_errors,corrected:String(c.corrected||""),natural:String(c.natural||""),explanation:String(c.explanation||""),category:String(c.category||"otro"),praise:String(c.praise||"")};
         if(c.has_errors){S.errors.push({d:today(),you:userText.slice(0,300),fix:String(c.corrected||c.natural||"").slice(0,300),why:String(c.explanation||"").slice(0,400),cat:CATS[c.category]?c.category:"otro",sc:chat.scen});if(S.errors.length>150)S.errors.shift();save("errors")}}
     }
+    if(userText!=null&&voice){
+      const last=chat.msgs[chat.msgs.length-1];
+      if(last&&last.who==="yo"){
+        const pr=Array.isArray(v.pronunciation)?v.pronunciation.filter(x=>x&&x.target).slice(0,2).map(x=>({heard:String(x.heard||"").slice(0,80),target:String(x.target).slice(0,80),tip:String(x.tip||"").slice(0,300),say:String(x.say||"").slice(0,80)})):[];
+        if(pr.length)last.pron=pr;
+        const st=v.sound_tip&&typeof v.sound_tip==="object"&&v.sound_tip.word?{word:String(v.sound_tip.word).slice(0,80),tip:String(v.sound_tip.tip||"").slice(0,300),say:String(v.sound_tip.say||"").slice(0,80)}:null;
+        if(st)last.sound=st;
+        if(pr.length){pr.forEach(x=>S.errors.push({d:today(),you:x.heard,fix:x.target,why:x.tip,cat:"pronunciacion",sc:chat.scen}));while(S.errors.length>150)S.errors.shift();save("errors")}
+      }
+    }
     chat.msgs.push({who:"tu",text:String(v.reply||"…"),hint:v.hint?String(v.hint):"",words:Array.isArray(v.words)?v.words.filter(w=>w&&w.en).slice(0,2).map(w=>({en:String(w.en),es:String(w.es||"")})):[]});
     chat.busy=false;render();
-    if(S.profile.autoSpeak||chat.audio)say(String(v.reply||""));
+    if(!S.profile.voiceOff||chat.audio)say(String(v.reply||""));
   }catch(e){
     chat.busy=false;
     chat.err=e?.code==="not_granted"?"No diste permiso para que la app consulte a Claude. Puedes volver a intentarlo con Nueva conversación.":e?.code==="rate_limited"?"Llegaste al límite de uso por ahora. Intenta de nuevo en unos minutos.":"No pude obtener respuesta. Intenta enviar de nuevo.";
@@ -476,8 +518,9 @@ Return only JSON:
 }
 function send(){
   if(chat.busy)return;const ta=$("msg");const t=(ta?.value||"").trim();if(!t)return;
-  if(micOn)toggleMic();
-  chat.msgs.push({who:"yo",text:t.slice(0,800)});chat.draft="";turn(t.slice(0,800));
+  if(micOn&&chat.micMode!=="pron")try{mic.stop()}catch(e){}
+  const voice=!!chat.viaVoice;chat.viaVoice=false;chat.base="";
+  chat.msgs.push({who:"yo",text:t.slice(0,800),voice});chat.draft="";turn(t.slice(0,800),voice);
 }
 async function translate(i){
   const sm=await getSample();if(!sm)return;const m=chat.msgs[i];
@@ -497,14 +540,77 @@ async function finish(){
 /* ================= VOZ ================= */
 let micOn=false;
 function say(text,rate){
-  if(!tts||!text)return;
+  if(!tts||!text||micOn)return;
   tts.speak(String(text).slice(0,1900),{language:"en",rate:rate||LEVELS[S.profile?.level||"intermedio"].rate}).catch(()=>{});
 }
-function toggleMic(){
-  if(!mic)return;
-  if(micOn){mic.stop().catch(()=>{});return}
-  const ta=$("msg");chat.base=(ta?.value||"").trim();
-  mic.start().catch(e=>{micOn=false;if(e?.code==="not_granted"){mic=null;document.body.classList.remove("has-mic")}render()});
+function setVoice(on){
+  S.profile.voiceOff=!on;save("state");
+  if(!on&&tts)try{tts.stop()}catch(e){}
+  render();
+}
+function lastTutor(){for(let i=chat.msgs.length-1;i>=0;i--)if(chat.msgs[i].who==="tu")return chat.msgs[i];return null}
+function voiceBar(){
+  const v=el("div",{cls:"voicebar"});
+  if(ttsState==="ok"){
+    const on=!S.profile.voiceOff;
+    v.append(el("button",{type:"button",id:"voiceb","aria-pressed":String(on),on:{click:()=>setVoice(!on)}},on?"Silenciar voz":"Activar voz"));
+    const lt=lastTutor();
+    if(lt)v.append(el("button",{type:"button",on:{click:()=>say(lt.text)}},"Repetir última"),el("button",{type:"button",on:{click:()=>say(lt.text,.75)}},"Más lento"));
+    if(ttsSpeaking)v.append(el("button",{type:"button",on:{click:()=>{try{tts.stop()}catch(e){}}}},"Detener voz"));
+    v.append(el("span",{cls:"st"},ttsSpeaking?"El tutor está hablando…":on?"El tutor te habla en voz alta.":"Voz en silencio: solo texto."));
+  }else if(ttsState==="no"){
+    v.append(el("span",{cls:"st"},"La voz del tutor no está disponible en esta ventana. Funciona al abrir la app con tu cuenta de Claude en Chrome o Edge, o en la app de escritorio de Claude actualizada."));
+  }
+  return v;
+}
+function micHelpNode(){
+  const ua=navigator.userAgent||"";
+  const mob=/Android|iPhone|iPad|Mobile/i.test(ua);
+  const tip=mob?"Toca el cuadro de texto y usa el micrófono de tu teclado. Elige inglés en el teclado para que entienda mejor."
+    :/Windows/i.test(ua)?"Haz clic en el cuadro de texto y presiona la tecla Windows + H para dictar con el dictado de Windows. Luego pulsa Enviar."
+    :/Mac/i.test(ua)?"Haz clic en el cuadro de texto y presiona dos veces la tecla Fn (o Control) para dictar con el dictado de tu Mac. Luego pulsa Enviar."
+    :"Usa el dictado de tu sistema en el cuadro de texto y luego pulsa Enviar.";
+  return el("div",{cls:"note michelp"},el("b",null,"Para responder hablando aquí: "),tip,el("br"),"El botón Hablar de la app funciona en Chrome o Edge con tu cuenta de Claude, y en la ventana principal de la app de escritorio de Claude actualizada.");
+}
+function normW(t){return String(t||"").toLowerCase().replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim()}
+function startPrac(target){chat.pron={target,heard:"",result:null,tries:0};render();say(target,.8)}
+function pracNode(){
+  const pr=chat.pron;const listening=micOn&&chat.micMode==="pron";
+  const d=el("div",{cls:"prac"},el("b",null,"Practica tu pronunciación"),el("p",null,"Di en voz alta: \u201c"+pr.target+"\u201d"));
+  const t=el("div",{cls:"tools"},
+    el("button",{cls:"say",type:"button",on:{click:()=>say(pr.target,.8)}},"Escuchar"),
+    el("button",{cls:"say",type:"button",on:{click:()=>say(pr.target,.7)}},"Más lento"),
+    el("button",{cls:"pri"+(listening?" on":""),type:"button",on:{click:()=>toggleMic("pron")}},listening?"Listo":"Decirlo yo"),
+    el("button",{type:"button",on:{click:()=>{if(listening)try{mic.stop()}catch(e){}chat.pron=null;render()}}},"Cerrar"));
+  d.append(t);
+  if(!mic)d.append(el("p",{cls:"mut"},"Para que la app te escuche aquí necesitas el botón Hablar (Chrome, Edge o la app de escritorio de Claude). Igual puedes escuchar y repetir en voz alta."));
+  if(listening)d.append(el("p",{cls:"mut"},"Te escucho…"));
+  if(pr.result==="ok")d.append(el("p",{cls:"fix good",style:"max-width:none"},"Se entendió perfecto: \u201c"+pr.heard+"\u201d. ¡Muy bien!"));
+  if(pr.result==="no")d.append(el("p",{cls:"fix bad",style:"max-width:none"},pr.heard?"Se escuchó \u201c"+pr.heard+"\u201d. Escucha otra vez, exagera un poco el sonido y vuelve a intentarlo.":"No alcancé a escucharte. Acércate al micrófono e inténtalo de nuevo."));
+  return d;
+}
+function checkPrac(){
+  const pr=chat.pron;if(!pr)return;
+  const h=normW(pr.heard),t=normW(pr.target);
+  pr.tries++;pr.result=h&&(" "+h+" ").includes(" "+t+" ")?"ok":"no";render();
+}
+async function toggleMic(mode){
+  mode=mode||"msg";
+  if(!mic){chat.micHelp=true;render();const ta=$("msg");if(ta&&mode==="msg")ta.focus();return}
+  if(micOn&&chat.micMode==="pron"){try{await mic.stop()}catch(e){}micOn=false;if(mode==="pron"){if(chat.pron&&chat.pron.result==null)checkPrac();else render();return}}
+  if(micOn){
+    try{await mic.stop()}catch(e){}
+    micOn=false;
+    const ta=$("msg");const t=(ta?.value||"").trim();
+    if(t)send();else render();
+    return;
+  }
+  chat.micMode=mode;
+  if(mode==="pron"&&chat.pron){chat.pron.heard="";chat.pron.result=null}
+  else{const ta=$("msg");chat.base=(ta?.value||"").trim()}
+  const p=mic.start();
+  if(tts&&ttsSpeaking)try{tts.stop()}catch(e){}
+  p.catch(e=>{micOn=false;if(e?.code==="not_granted"){mic=null;micState="no";chat.micHelp=true}render()});
 }
 
 /* ================= ARRANQUE ================= */
@@ -515,14 +621,20 @@ function start(data){
   if(data&&data.chat)chat=Object.assign(chat,data.chat,{busy:false});
   render();
   window.claude?.hot?.snapshot?.(()=>({tab,chat:{scen:chat.scen,audio:!!chat.audio,topic:chat.topic||"",msgs:chat.msgs,summary:chat.summary,draft:chat.draft||""}}));
-  const use=window.claude?.use;if(!use){cloud="local";setSync();return}
+  const use=window.claude?.use;if(!use){cloud="local";ttsState="no";micState="no";render();setSync();return}
   const tmo=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
-  use("tts").then(t=>{if(t){tts=t;document.body.classList.add("has-tts")}}).catch(()=>{});
-  use("dictation").then(d=>{if(!d)return;mic=d;document.body.classList.add("has-mic");
-    d.onPartial(({text})=>{const ta=$("msg");if(ta)ta.value=[chat.base,text].filter(Boolean).join(" ")});
-    d.onFinal(({text})=>{chat.base=[chat.base,text].filter(Boolean).join(" ").trim();chat.draft=chat.base;const ta=$("msg");if(ta)ta.value=chat.base});
-    d.onState(({state})=>{const was=micOn;micOn=state==="listening";if(was!==micOn){const b=$("micb");if(b){b.textContent=micOn?"Detener":"Hablar";b.classList.toggle("on",micOn)}}});
-  }).catch(()=>{});
+  use("tts").then(t=>{if(t){tts=t;ttsState="ok";document.body.classList.add("has-tts");
+      try{t.onState(({state})=>{const was=ttsSpeaking;ttsSpeaking=state==="speaking";if(was!==ttsSpeaking&&tab==="chat"){const b=document.querySelector(".voicebar");if(b)b.replaceWith(voiceBar())}})}catch(e){}
+    }else ttsState="no";if(tab==="chat")render()}).catch(()=>{ttsState="no";if(tab==="chat")render()});
+  use("dictation").then(d=>{if(!d){micState="no";if(tab==="chat")render();return}mic=d;micState="ok";document.body.classList.add("has-mic");if(tab==="chat")render();
+    d.onPartial(({text})=>{if(chat.micMode==="pron")return;const ta=$("msg");if(ta)ta.value=[chat.base,text].filter(Boolean).join(" ")});
+    d.onFinal(({text})=>{if(chat.micMode==="pron"){if(chat.pron)chat.pron.heard=[chat.pron.heard,text].filter(Boolean).join(" ").trim();return}
+      chat.base=[chat.base,text].filter(Boolean).join(" ").trim();chat.draft=chat.base;if(text)chat.viaVoice=true;const ta=$("msg");if(ta)ta.value=chat.base});
+    d.onState(({state})=>{const was=micOn;micOn=state==="listening";
+      if(was&&!micOn&&chat.micMode==="pron"&&chat.pron&&chat.pron.result==null){checkPrac();return}
+      if(was!==micOn&&(chat.micMode==="pron"||chat.pron)){if(tab==="chat")render();return}
+      if(was!==micOn){const b=$("micb");if(b){b.textContent=micOn?"Listo, enviar":"Hablar";b.classList.toggle("on",micOn);b.setAttribute("aria-label",micOn?"Terminar de hablar y enviar":"Responder hablando en inglés")}const ms=$("micst");if(ms)ms.textContent=micOn?"Te escucho. Habla en inglés y pulsa Listo, enviar.":"Pulsa Hablar y responde en voz alta. Escribir es opcional.";const vb=document.querySelector(".voicebar");if(vb)vb.replaceWith(voiceBar())}});
+  }).catch(()=>{micState="no";if(tab==="chat")render()});
   (async()=>{
     try{
       const [d,u]=await tmo(Promise.all([use("db"),use("user")]),12000)||[];

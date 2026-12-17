@@ -12,7 +12,8 @@ No reemplaza a un profesor. Es una herramienta para quienes no pueden pagar uno 
 |---|---|
 | Inicio | Cada persona elige nivel (básico, intermedio, avanzado), minutos al día (15, 30, 45 o 60), área (cloud, desarrollo, datos e IA, negocio, otra área no tecnológica o estudiante) y lo que más le cuesta. |
 | Hoy | La rutina del día dividida en calentamiento, bloque principal, práctica y cierre, con frases, gramática del mes y vocabulario de su área. |
-| Conversar | Un compañero de conversación que responde en inglés y corrige con amabilidad, explicando en español qué estuvo mal, por qué y cómo decirlo más natural. Tiene role-play por situación, charla libre de cualquier tema y repaso de tus propios errores. |
+| Conversar | Conversación hablada como modo principal: el tutor te habla en voz alta, tú respondes con tu voz y te corrige con amabilidad, explicando en español qué estuvo mal, por qué y cómo decirlo más natural. Escribir queda como apoyo opcional. Tiene role-play por situación, charla libre de cualquier tema y repaso de tus propios errores. |
+| Pronunciación | Cuando respondes hablando, la app compara lo que entendió el reconocimiento de voz con lo que querías decir. Si escuchó otra palabra, te explica en español qué sonido cambiar, te deja escuchar la forma correcta y repetirla hasta que se entienda. |
 | Modo solo audio | La respuesta llega como mensaje de voz, sin texto, para practicar llamadas telefónicas y drive-thru. Botones para repetir, escuchar más lento o ver el texto. |
 | Frases sin miedo | Frases completas para empezar una conversación, ganar tiempo, pedir que repitan, salir del paso cuando falta una palabra, dar tu opinión, responder una entrevista y despedirte. Más consejos para el miedo escénico. |
 | Mi plan | 12 meses por situaciones reales: aeropuerto, hotel, comida, registro, charlas, preguntas técnicas, workshops, networking, Expo, imprevistos y un simulacro final. |
@@ -23,6 +24,7 @@ No reemplaza a un profesor. Es una herramienta para quienes no pueden pagar uno 
 La app es un solo archivo HTML: `dist/index.html`.
 
 - **Plan, rutina diaria, frases y progreso:** funcionan en cualquier navegador. El progreso se guarda en ese navegador.
+- **Voz y micrófono:** la voz del tutor viene activada (se puede silenciar) y el botón Hablar funciona en Chrome o Edge y en la ventana principal de la app de escritorio de Claude actualizada. Donde el navegador no lo permite, la app explica cómo dictar con el sistema (Windows + H en Windows, el micrófono del teclado en el celular).
 - **Conversación con correcciones, dictado y voz:** usan las funciones de Claude para páginas (artifacts de claude.ai). Para tenerlas, abre la app como artifact en tu cuenta de Claude, por ejemplo pidiéndole a Claude que publique `dist/index.html` como artifact y declare las capacidades `sample`, `dictation`, `tts`, `db` y `user`. Las conversaciones usan el plan de tu propia cuenta de Claude.
 - Si alguien te comparte su artifact, necesitas entrar con tu cuenta de Claude. El botón Hablar funciona en Chrome y en la app de escritorio; en el celular puedes dictar con el micrófono del teclado.
 

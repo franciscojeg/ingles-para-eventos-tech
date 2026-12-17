@@ -34,7 +34,8 @@
     "articulos": "Artículos",
     "orden": "Orden de palabras",
     "concordancia": "Concordancia",
-    "otro": "Otro"
+    "otro": "Otro",
+    "pronunciacion": "Pronunciación"
   },
   "LISTEN": {
     "basico": "Video corto (5 a 8 min) en inglés con subtítulos en inglés, a velocidad 0.8x. Escúchalo dos veces y anota 5 palabras que reconociste.",
